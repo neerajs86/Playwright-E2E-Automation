@@ -1,11 +1,13 @@
 import {expect} from '@playwright/test'
-import {test} from "../../fixtures/loginPageFixture"
+import {test} from "../../fixtures/salesforceFixture"
 import { fixAppLaunchLoadIssue } from '../../utils/commonFunctions';
 import { HomePage } from '../../pages/homePage';
 import { LeadsPage } from '../../pages/leadsPage';
 import { ToastNotifications } from '../../pages/captureToastNotification';
 import leadsData from "../../data/leads.json"
 import { generateRandomString } from '../../utils/commonFunctions';
+import { LoginPage } from '../../pages/loginPage';
+import { APP_URL } from "../../constants/url";
 
 
 let leadName : any;
@@ -13,7 +15,19 @@ let firstName = `${leadsData.firstName}_${generateRandomString(4)}`;
 let lastName = `${leadsData.lastName}_${generateRandomString(4)}`;
 let companyName = `${leadsData.companyName}_${generateRandomString(4)}`;
 
-test("Home Page", async({loginSetUp, page})=>{
+test("TC001", async({SFLoginPage, SFHomePage, page}) => {
+//Login page Fixture
+const loginPage = new LoginPage(page);
+//Launch Application
+await loginPage.launchApplication(APP_URL.BASE_PAGE);
+//Enter username/email
+await loginPage.enterUsername("dilipkumar.rajendran@testleaf.com");
+//Enter password
+await loginPage.enterPassword("TestLeaf@2025");
+//Click Login button
+await loginPage.clickLoginButton(APP_URL.HOME_PAGE);
+
+//Home page Fixture
 const homePage = new HomePage(page);
 //Click App Launcher icon
 await homePage.openAppLauncher();

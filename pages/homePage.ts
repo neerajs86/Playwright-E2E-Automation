@@ -11,10 +11,6 @@ export class HomePage {
         this.salesAppLink = page.locator("[data-label='Sales']");
     }
 
-    async goToLoginPage(url : string) {
-       await this.page.goto(url); 
-    }
-
     //Click App Launcher icon
     async openAppLauncher() {
         await this.appLauncher.click();

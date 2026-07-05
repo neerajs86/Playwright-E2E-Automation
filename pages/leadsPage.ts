@@ -1,7 +1,6 @@
 import {expect, Page, Locator} from '@playwright/test'
 import leadsData from "../data/leads.json"
 import { generateRandomString } from '../utils/commonFunctions';
-import { ToastNotifications } from './captureToastNotification';
 
     export class LeadsPage {
         readonly page : Page;
