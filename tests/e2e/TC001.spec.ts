@@ -13,16 +13,16 @@ let firstName = `${leadsData.firstName}_${generateRandomString(4)}`;
 let lastName = `${leadsData.lastName}_${generateRandomString(4)}`;
 let companyName = `${leadsData.companyName}_${generateRandomString(4)}`;
 
-test("TC001", async({SFLoginPage, SFHomePage, SFToastNotification, page}) => {
+test("TC001", async({SFHomePage, SFToastNotification, page}) => {
 //Login page Fixture
 //Launch Application
-await SFLoginPage.launchApplication(APP_URL.BASE_PAGE);
+await SFHomePage.launchApplication(APP_URL.BASE_PAGE);
 //Enter username/email
-await SFLoginPage.enterUsername("dilipkumar.rajendran@testleaf.com");
+await SFHomePage.enterUsername("dilipkumar.rajendran@testleaf.com");
 //Enter password
-await SFLoginPage.enterPassword("TestLeaf@2025");
+await SFHomePage.enterPassword("TestLeaf@2025");
 //Click Login button
-await SFLoginPage.clickLoginButton(APP_URL.HOME_PAGE);
+await SFHomePage.clickLoginButton(APP_URL.HOME_PAGE);
 
 //Home page Fixture
 //Click App Launcher icon

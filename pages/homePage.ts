@@ -1,11 +1,13 @@
 import {Page, Locator} from '@playwright/test'
+import { LoginPage } from './loginPage';
 
-export class HomePage {
+export class HomePage extends LoginPage {
     readonly page : Page;
     readonly appLauncher : Locator;
     readonly salesAppLink : Locator
 
     constructor(page : Page) {
+        super(page);
         this.page = page;
         this.appLauncher = page.getByTitle("App Launcher");
         this.salesAppLink = page.locator("[data-label='Sales']");
