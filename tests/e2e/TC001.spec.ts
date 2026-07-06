@@ -1,4 +1,3 @@
-import {expect} from '@playwright/test'
 import {test} from "../../fixtures/salesforceFixture"
 import { fixAppLaunchLoadIssue } from '../../utils/commonFunctions';
 import { LeadsPage } from '../../pages/leadsPage';
