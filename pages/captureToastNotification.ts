@@ -4,10 +4,12 @@ export class ToastNotifications {
 
   readonly page : Page;
   readonly toastText : Locator;
+  readonly closeToastButton : Locator;
 
   constructor(page : Page) {
     this.page = page;
     this.toastText = page.locator("[data-aura-class='forceActionsText']");
+    this.closeToastButton = page.locator("[aria-label='Close']");
   }
 
   async captureToastNotification(verifyText : string) {
@@ -20,5 +22,7 @@ export class ToastNotifications {
         console.log('Toast Message:', toastNotificationText);
         //Verify Lead Name in Toast message
         expect(toastNotificationText).toContain(verifyText);
+        //Close Toast Notification
+        await this.closeToastButton.click();
   }
 }

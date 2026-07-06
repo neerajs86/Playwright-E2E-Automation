@@ -1,12 +1,10 @@
 import {expect} from '@playwright/test'
 import {test} from "../../fixtures/salesforceFixture"
 import { fixAppLaunchLoadIssue } from '../../utils/commonFunctions';
-import { HomePage } from '../../pages/homePage';
 import { LeadsPage } from '../../pages/leadsPage';
-import { ToastNotifications } from '../../pages/captureToastNotification';
+import { EditOpportunityPage } from '../../pages/editOpportunityPage';
 import leadsData from "../../data/leads.json"
 import { generateRandomString } from '../../utils/commonFunctions';
-import { LoginPage } from '../../pages/loginPage';
 import { APP_URL } from "../../constants/url";
 
 
@@ -15,24 +13,22 @@ let firstName = `${leadsData.firstName}_${generateRandomString(4)}`;
 let lastName = `${leadsData.lastName}_${generateRandomString(4)}`;
 let companyName = `${leadsData.companyName}_${generateRandomString(4)}`;
 
-test("TC001", async({SFLoginPage, SFHomePage, page}) => {
+test("TC001", async({SFLoginPage, SFHomePage, SFToastNotification, page}) => {
 //Login page Fixture
-const loginPage = new LoginPage(page);
 //Launch Application
-await loginPage.launchApplication(APP_URL.BASE_PAGE);
+await SFLoginPage.launchApplication(APP_URL.BASE_PAGE);
 //Enter username/email
-await loginPage.enterUsername("dilipkumar.rajendran@testleaf.com");
+await SFLoginPage.enterUsername("dilipkumar.rajendran@testleaf.com");
 //Enter password
-await loginPage.enterPassword("TestLeaf@2025");
+await SFLoginPage.enterPassword("TestLeaf@2025");
 //Click Login button
-await loginPage.clickLoginButton(APP_URL.HOME_PAGE);
+await SFLoginPage.clickLoginButton(APP_URL.HOME_PAGE);
 
 //Home page Fixture
-const homePage = new HomePage(page);
 //Click App Launcher icon
-await homePage.openAppLauncher();
+await SFHomePage.openAppLauncher();
 //Click Sales Applications link
-await homePage.clickSalesAppLink();
+await SFHomePage.clickSalesAppLink();
 //Fix load issue if it exists
 fixAppLaunchLoadIssue(page);
 await page.waitForLoadState("load");
@@ -51,7 +47,24 @@ await page.waitForLoadState("domcontentloaded");
 leadName = await leadsPage.getCompleteLeadName();
 console.log("Leads name : " + leadName);
 //Verify lead name in the Toast 
-await new ToastNotifications(page).captureToastNotification(leadName);
+await SFToastNotification.captureToastNotification(leadName);
+leadsPage.clickConvertButton();
+await page.waitForTimeout(1000);
+leadsPage.opportunityClick();
+leadsPage.updateOpportunityName(`[Edit] ${companyName}`);
+await page.waitForTimeout(1000);
+leadsPage.clickConvertPopUpButton();
+await page.waitForTimeout(1000);
+leadsPage.clickOpportunityLink(`[Edit] ${companyName}`);
+await page.waitForTimeout(1000);
+const editOpportunityPage = new EditOpportunityPage(page);
+await editOpportunityPage.verifyOpportunityTitle(`[Edit] ${companyName}`);
+await editOpportunityPage.clickEditOpportunity();
+await editOpportunityPage.clickStageDropDown();
+await editOpportunityPage.clickStageDropDown();
+await editOpportunityPage.clickSaveButton();
+//Verify opportunity name in the Toast 
+await SFToastNotification.captureToastNotification(companyName);
 const timeStamp = Date.now();
 await page.screenshot({path : "screenshots/TC001_" +  ".png",  fullPage : true})
 });
