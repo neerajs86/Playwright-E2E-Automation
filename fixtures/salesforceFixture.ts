@@ -5,16 +5,11 @@ import { ToastNotifications } from "../pages/captureToastNotification";
 
 
     type salesforceFixture = {
-        SFLoginPage : LoginPage,
         SFHomePage : HomePage,
         SFToastNotification : ToastNotifications
     }
 
     export const test = baseTest.extend<salesforceFixture>({
-    SFLoginPage : async({page}, use) => {
-        const sfLoginPage = new LoginPage(page);
-        await use(sfLoginPage);
-    },
     SFHomePage : async({page}, use) => {
         const sfHomePage = new HomePage(page);
         await use(sfHomePage);
