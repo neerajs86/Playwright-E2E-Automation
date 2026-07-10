@@ -1,25 +1,28 @@
 import {test} from "../../fixtures/salesforceFixture"
 import { fixAppLaunchLoadIssue } from '../../utils/commonFunctions';
-import { LeadsPage } from '../../pages/leadsPage';
 import { EditOpportunityPage } from '../../pages/editOpportunityPage';
-import leadsData from "../../data/leads.json"
+import leadsData from "../../data/leads.json";
+import opportunityData from "../../data/opportunity.json"
 import { generateRandomString } from '../../utils/commonFunctions';
+import {getEnvironmentCredentials} from "../../utils/readEnvironmentConfig"
 import { APP_URL } from "../../constants/url";
 
-
 let leadName : any;
+let salutation = `${leadsData.saluation}`;
 let firstName = `${leadsData.firstName}_${generateRandomString(4)}`;
 let lastName = `${leadsData.lastName}_${generateRandomString(4)}`;
 let companyName = `${leadsData.companyName}_${generateRandomString(4)}`;
+let stageValue = `${opportunityData.stageName}`;
 
-test("TC001", async({SFHomePage, SFToastNotification, page}) => {
-//Login page Fixture
+test("TC001", async({SFHomePage, SFToastNotification, SFLeadsPage, page}) => {
 //Launch Application
 await SFHomePage.launchApplication(APP_URL.BASE_PAGE);
-//Enter username/email
-await SFHomePage.enterUsername("dilipkumar.rajendran@testleaf.com");
+
+//Enter username/email using 'getEnvironmentCredentials()' function
+const { email, password } = await getEnvironmentCredentials();
+await SFHomePage.enterUsername(email);
 //Enter password
-await SFHomePage.enterPassword("TestLeaf@2025");
+await SFHomePage.enterPassword(password);
 //Click Login button
 await SFHomePage.clickLoginButton(APP_URL.HOME_PAGE);
 
@@ -31,36 +34,35 @@ await SFHomePage.clickSalesAppLink();
 //Fix load issue if it exists
 fixAppLaunchLoadIssue(page);
 await page.waitForLoadState("load");
-const leadsPage = new LeadsPage(page);
 //Click Leads tab
-leadsPage.navigateToLeadsTab();
+await SFLeadsPage.navigateToLeadsTab();
 await page.waitForLoadState("domcontentloaded");
 await page.waitForSelector("//h1[text()='Leads']");
 //click New Button
-leadsPage.clickNewButton();
+await SFLeadsPage.clickNewButton();
 await page.waitForSelector("//h2[text()='New Lead']");
 //Create New Lead from 'New Lead' pop-up form
-leadsPage.popUpToCreateNewLead(firstName, lastName, companyName); //this can be done in another way.
+await SFLeadsPage.popUpToCreateNewLead(salutation, firstName, lastName, companyName); //this can be done in another way.
 await page.waitForTimeout(1000);
 await page.waitForLoadState("domcontentloaded");
-leadName = await leadsPage.getCompleteLeadName();
+leadName = await SFLeadsPage.getCompleteLeadName();
 console.log("Leads name : " + leadName);
 //Verify lead name in the Toast 
 await SFToastNotification.captureToastNotification(leadName);
-leadsPage.clickConvertButton();
+await SFLeadsPage.clickConvertButton();
 await page.waitForTimeout(1000);
-leadsPage.opportunityClick();
-leadsPage.updateOpportunityName(`[Edit] ${companyName}`);
+await SFLeadsPage.opportunityClick();
+await SFLeadsPage.updateOpportunityName(`[Edit] ${companyName}`);
 await page.waitForTimeout(1000);
-leadsPage.clickConvertPopUpButton();
+await SFLeadsPage.clickConvertPopUpButton();
 await page.waitForTimeout(1000);
-leadsPage.clickOpportunityLink(`[Edit] ${companyName}`);
+await SFLeadsPage.clickOpportunityLink(`[Edit] ${companyName}`);
 await page.waitForTimeout(1000);
 const editOpportunityPage = new EditOpportunityPage(page);
 await editOpportunityPage.verifyOpportunityTitle(`[Edit] ${companyName}`);
 await editOpportunityPage.clickEditOpportunity();
 await editOpportunityPage.clickStageDropDown();
-await editOpportunityPage.clickStageDropDown();
+await editOpportunityPage.selectStageValue(stageValue);
 await editOpportunityPage.clickSaveButton();
 //Verify opportunity name in the Toast 
 await SFToastNotification.captureToastNotification(companyName);

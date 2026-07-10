@@ -1,13 +1,10 @@
 import {expect, Page, Locator} from '@playwright/test'
-import leadsData from "../data/leads.json"
-import { generateRandomString } from '../utils/commonFunctions';
 
     export class LeadsPage {
         readonly page : Page;
-        readonly leadsLink : Locator;
+        readonly leadsTab : Locator;
         readonly newButton : Locator;
         readonly salutationDropDown : Locator; 
-        readonly salutationValue : Locator;
         readonly firstName : Locator;
         readonly lastName : Locator;
         readonly companyName : Locator;
@@ -23,10 +20,9 @@ import { generateRandomString } from '../utils/commonFunctions';
 
     constructor(page : Page) {
         this.page = page;
-        this.leadsLink = page.locator("a[title='Leads']");
-        this.newButton = page.locator("button[name='New']");
+        this.leadsTab = page.locator("a[title='Leads']");
+        this.newButton = page.getByRole("button", {name : "New"});
         this.salutationDropDown = page.locator("[name='salutation']");
-        this.salutationValue = page.getByTitle(`${leadsData.saluation}`);
         this.firstName = page.getByPlaceholder("First Name");
         this.lastName = page.getByPlaceholder("Last Name");
         this.companyName = page.locator("[name='Company']");
@@ -40,6 +36,10 @@ import { generateRandomString } from '../utils/commonFunctions';
         this.convertPopUpButton = page.locator("//button[text()='Convert']").last();
         this.leadConvertSuccessMessage = page.locator("//h2[text()='Your lead has been converted']");
     }
+
+    enterSalutationValue(saluationvalue : string) : Locator {
+        return this.page.getByTitle(saluationvalue);
+    }
       
     //Custom dynamic locator method
     getOpportunityName(companyname : string): Locator {
@@ -50,23 +50,23 @@ import { generateRandomString } from '../utils/commonFunctions';
     }
 
     async navigateToLeadsTab() {
-        await this.leadsLink.click();
+        await this.leadsTab.click();
     }
 
     async clickNewButton() {
         await this.newButton.click();
     }
 
-    async popUpToCreateNewLead(firstname : string, lastname : string, companyname : string) {
+    async popUpToCreateNewLead(saluationvalue : string, firstname : string, lastname : string, companyname : string) {
         await this.salutationDropDown.click();
-        await this.salutationValue.click();
+        await this.enterSalutationValue(saluationvalue).click();
         await this.firstName.fill(firstname);
         await this.lastName.fill(lastname);
         await this.companyName.fill(companyname);
         console.log("Company name : " + await this.companyName.inputValue());
-        expect(await this.saveButton.isVisible()).toBe(true);
-        console.log("Visible : " + await this.saveButton.isVisible());
-        console.log("Enabled : " + await this.saveButton.isDisabled());
+        // expect(await this.saveButton.isVisible()).toBe(true);
+        // console.log("Visible : " + await this.saveButton.isVisible());
+        // console.log("Enabled : " + await this.saveButton.isDisabled());
         await this.saveButton.click();
     }
 

@@ -1,0 +1,8 @@
+ENV_QA
+◇ injected env (2) from config\ENV_QA.env // tip: ⌁ auth for agents [www.vestauth.com]
+Email :dilipkumar.rajendran@testleaf.com
+Password :TestLeaf@2025
+Company name : Test_Company_U4uk
+Leads name : Mr. Test_Lead_JCUg Test_Last_Name_js9J
+Toast Message: Lead "Mr. Test_Lead_JCUg Test_Last_Name_js9J" was created.
+Toast Message: Opportunity "[Edit] Test_Company_U4uk" was saved.

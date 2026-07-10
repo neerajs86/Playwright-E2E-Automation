@@ -1,0 +1,10 @@
+ENV_QA
+◇ injected env (2) from config\ENV_QA.env // tip: ◈ encrypted .env [www.dotenvx.com]
+Email :dilipkumar.rajendran@testleaf.com
+Password :TestLeaf@2025
+Accounts name : Test_account_name__kJlh
+Toast Message: Account "Test_account_name__kJlh" was created.
+Contacts name : Test_contact_first__eZz4 Test_contact_last__pSZp
+Toast Message: Contact "Mr. Test_contact_first__eZz4 Test_contact_last__pSZp" was created.
+Toast Message: Contact "Mr. Test_contact_first__eZz4 Test_contact_last__pSZp" was saved.
+Test_account_name__kJlh
