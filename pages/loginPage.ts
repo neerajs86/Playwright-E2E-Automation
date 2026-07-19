@@ -1,4 +1,5 @@
     import { Page } from "@playwright/test";
+import path from "node:path";
 
    export class LoginPage {
         readonly page;
@@ -8,14 +9,15 @@
 
     constructor(page : Page) {
         this.page = page;
-        this.username = page.getByLabel("username");
-        this.password = page.getByLabel("password");
+        this.username = page.getByLabel("Username");
+        this.password = page.getByLabel("Password");
         this.loginButton =  page.locator("[value='Log In']");
     }
 
     //Launch Application
     async launchApplication(url : string) {
     this.page.goto(url);
+    this.page.waitForLoadState("load");
     }
 
     //Enter username/email
@@ -32,5 +34,10 @@
     async clickLoginButton(url : string) {
     await this.loginButton.click();
     await this.page.waitForURL(url);
+    }
+
+    //Save Storage State
+    async saveStorageState(storagePath : string) {
+       await this.page.context().storageState({path : `${storagePath}`})
     }
 }

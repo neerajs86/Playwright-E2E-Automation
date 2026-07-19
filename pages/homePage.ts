@@ -18,6 +18,11 @@ export class HomePage extends LoginPage {
         await this.appLauncher.click();
     }
 
+    //Verify App Launcher Icon
+    async verifyAppLauncherIcon() : Promise<boolean> {
+        return this.appLauncher.isVisible();
+    }
+
     //Click Sales Applications link
     async clickSalesAppLink() {
         await this.salesAppLink.click();

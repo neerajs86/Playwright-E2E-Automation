@@ -14,7 +14,12 @@ let lastName = `${leadsData.lastName}_${generateRandomString(4)}`;
 let companyName = `${leadsData.companyName}_${generateRandomString(4)}`;
 let stageValue = `${opportunityData.stageName}`;
 
+//Use Storage state using test.use()
+test.use({storageState : "data/loginStorage.json"});
+
 test("TC001", async({SFHomePage, SFToastNotification, SFLeadsPage, page}) => {
+
+/*****Skipping Login feature using storage state 
 //Launch Application
 await SFHomePage.launchApplication(APP_URL.BASE_PAGE);
 
@@ -25,6 +30,12 @@ await SFHomePage.enterUsername(email);
 await SFHomePage.enterPassword(password);
 //Click Login button
 await SFHomePage.clickLoginButton(APP_URL.HOME_PAGE);
+*******/
+
+//Directly Launch Home Page using storage state
+await SFHomePage.launchApplication(APP_URL.HOME_PAGE);
+//Verify App Launcher Icon is visible or not
+await SFHomePage.verifyAppLauncherIcon();
 
 //Home page Fixture
 //Click App Launcher icon

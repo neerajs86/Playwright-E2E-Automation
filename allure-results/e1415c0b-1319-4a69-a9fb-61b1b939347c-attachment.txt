@@ -1,0 +1,4 @@
+ENV_QA
+◇ injected env (2) from config\ENV_QA.env // tip: ◈ encrypted .env [www.dotenvx.com]
+Email :dilipkumar.rajendran@testleaf.com
+Password :TestLeaf@2025
