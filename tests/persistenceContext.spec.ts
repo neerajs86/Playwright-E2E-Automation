@@ -32,7 +32,7 @@ test('Persistent Context with TypeScript', async () => {
     await page.waitForURL('https://github.com/');
     console.log("Login completed. Session saved to persistent directory.");
   } else {
-    console.log("Found an active session. Bypassing login step entirely.");
+    console.log("Found an active session. Bypassing login step entirely here.");
   }
 
   // 5. Perform your actual test actions on the authenticated page
